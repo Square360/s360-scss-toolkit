@@ -1,0 +1,29 @@
+@use "sass:list";
+@use "sass:string";
+@use "./shadows" as *;
+
+/// Adds drop-shadow filter(s) with the given parameters.
+///
+/// @author Steven Keiser
+///
+/// @access public
+///
+/// @param {number} $level [1]
+///   How intense the shadow should be.
+/// @param {color} $color [#000000]
+///   The color of the shadow.
+///
+/// @require {function} shadow
+
+@function drop-shadow(
+  $level: 1,
+  $color: #000000
+) {
+  $shadows: ();
+
+  @each $shadow in shadow($level, $color) {
+    $shadows: list.append($shadows, string.unquote('drop-shadow(#{$shadow})'));
+  }
+
+  @return $shadows;
+}

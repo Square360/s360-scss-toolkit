@@ -1,0 +1,22 @@
+@use "sass:list";
+@use "./shadows" as *;
+
+/// Applies a box-shadow with the given parameters.
+///
+/// @author Steven Keiser
+///
+/// @access public
+///
+/// @param {number} $level [1]
+///   How intense the shadow should be.
+/// @param {color} $color [#000000]
+///   The color of the shadow.
+///
+/// @require {function} shadow
+
+@mixin box-shadow(
+  $level: 1,
+  $color: #000000
+) {
+  box-shadow: list.join(shadow($level, $color), (), 'comma');
+}
