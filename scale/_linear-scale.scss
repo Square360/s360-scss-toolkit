@@ -37,7 +37,7 @@ $linear-scale-font-size-base: 16 !default;
 
 @function linear-scale($min-size, $max-size, $min-window: 360, $max-window: 1440, $unit: 'rem') {
   @if meta.type-of($min-size) != 'number' {
-    @error 'The argument $min-size: `#{ $min-size }` is not a number.';
+    @error 'The argument $min-size: `#{$min-size}` is not a number.';
   }
 
   @if not math.is-unitless($min-size) {
@@ -45,7 +45,7 @@ $linear-scale-font-size-base: 16 !default;
   }
 
   @if meta.type-of($max-size) != 'number' {
-    @error 'The argument $max-size: `#{ $max-size }` is not a number.';
+    @error 'The argument $max-size: `#{$max-size}` is not a number.';
   }
 
   @if not math.is-unitless($max-size) {
@@ -53,7 +53,7 @@ $linear-scale-font-size-base: 16 !default;
   }
 
   @if meta.type-of($min-window) != 'number' {
-    @error 'The argument $min-window: `#{ $min-window }` is not a number.';
+    @error 'The argument $min-window: `#{$min-window}` is not a number.';
   }
 
   @if not math.is-unitless($min-window) {
@@ -61,7 +61,7 @@ $linear-scale-font-size-base: 16 !default;
   }
 
   @if meta.type-of($max-window) != 'number' {
-    @error 'The argument $max-window: `#{ $max-window }` is not a number.';
+    @error 'The argument $max-window: `#{$max-window}` is not a number.';
   }
 
   @if not math.is-unitless($max-window) {
@@ -69,7 +69,7 @@ $linear-scale-font-size-base: 16 !default;
   }
 
   @if $unit != 'em' and $unit != 'rem' {
-    @error "The argument $unit: `#{ $unit }` is not `em` or `rem`.";
+    @error "The argument $unit: `#{$unit}` is not `em` or `rem`.";
   }
 
   $slope: math.div(($max-size - $min-size), ($max-window - $min-window));
@@ -80,13 +80,13 @@ $linear-scale-font-size-base: 16 !default;
   }
 
   // Convert values based on the $unit.
-  $min-size: if($unit == 'rem', #{ rem($min-size) }, #{ em($min-size) });
-  $max-size: if($unit == 'rem', #{ rem($max-size) }, #{ em($max-size) });
-  $y-axis-intersection: if($unit == 'rem', #{ rem($y-axis-intersection) }, #{ em($y-axis-intersection) });
+  $min-size: if($unit == 'rem', #{rem($min-size, $linear-scale-font-size-base)}, #{em($min-size, $linear-scale-font-size-base)});
+  $max-size: if($unit == 'rem', #{rem($max-size, $linear-scale-font-size-base)}, #{em($max-size, $linear-scale-font-size-base)});
+  $y-axis-intersection: if($unit == 'rem', #{rem($y-axis-intersection, $linear-scale-font-size-base)}, #{em($y-axis-intersection, $linear-scale-font-size-base)});
 
   @return clamp(
-    #{ $min-size },
-    calc(#{ $y-axis-intersection } + #{ $slope * 100 }vw),
-    #{ $max-size }
+    #{$min-size},
+    calc(#{$y-axis-intersection} + #{$slope * 100}vw),
+    #{$max-size}
   );
 }
