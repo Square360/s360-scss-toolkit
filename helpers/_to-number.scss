@@ -26,7 +26,7 @@
   }
 
   @if meta.type-of($value) != 'string' {
-    @error 'The argument $value: `#{ $value }` is not a string.';
+    @error 'The argument $value: `#{$value}` is not a string.';
   }
 
   $result: 0;

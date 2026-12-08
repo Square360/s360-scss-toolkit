@@ -19,15 +19,15 @@
 
 @function str-replace($subject, $search, $replace) {
   @if meta.type-of($subject) != 'string' {
-    @error "The argument $subject: `#{ $subject }` is not a string.";
+    @error "The argument $subject: `#{$subject}` is not a string.";
   }
 
   @if meta.type-of($search) != 'string' {
-    @error "The argument $search: `#{ $search }` is not a string.";
+    @error "The argument $search: `#{$search}` is not a string.";
   }
 
   @if meta.type-of($replace) != 'string' {
-    @error "The argument $replace: `#{ $replace }` is not a string.";
+    @error "The argument $replace: `#{$replace}` is not a string.";
   }
 
   $index: string.index($subject, $search);

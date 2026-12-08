@@ -27,19 +27,19 @@ $rem-font-size-base: 16 !default;
 
 @function rem($number, $font-size-base: $rem-font-size-base) {
   @if $number == 0 {
-    @error "The argument $number: `#{ $number }` must be greater than 0.";
+    @error "The argument $number: `#{$number}` must be greater than 0.";
   }
 
   @if $font-size-base == 0 {
-    @error "The argument $font-size-base: `#{ $font-size-base }` must be greater than 0.";
+    @error "The argument $font-size-base: `#{$font-size-base}` must be greater than 0.";
   }
 
   @if meta.type-of($number) != 'number' {
-    @error "The argument $number: `#{ $number }` is not a number.";
+    @error "The argument $number: `#{$number}` is not a number.";
   }
 
   @if meta.type-of($font-size-base) != 'number' {
-    @error "The argument $font-size-base: `#{ $font-size-base }` is not a number.";
+    @error "The argument $font-size-base: `#{$font-size-base}` is not a number.";
   }
 
   @if not math.is-unitless($number) {
@@ -52,5 +52,5 @@ $rem-font-size-base: 16 !default;
 
   $number: math.div($number, $font-size-base);
 
-  @return to-number(#{ $number }rem);
+  @return to-number(#{$number}rem);
 }

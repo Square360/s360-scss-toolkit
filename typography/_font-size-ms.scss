@@ -25,14 +25,14 @@
 
 @function font-size-ms($scale, $namespace: '') {
   @if meta.type-of($scale) != 'number' {
-    @error "The argument $scale: `#{ $scale }` is not a number.";
+    @error "The argument $scale: `#{$scale}` is not a number.";
   }
 
   @if $namespace == '' {
     @return rem(modular-scale($scale));
   }
 
-  @return var(--#{ $namespace }-font-size, #{ rem(modular-scale($scale)) });
+  @return var(--#{$namespace}-font-size, #{rem(modular-scale($scale))});
 }
 
 /// Include this mixin where you want to overwrite font-size css3 variable for
@@ -54,8 +54,8 @@
 
 @mixin font-size-ms($scale, $namespace: '') {
   @if meta.type-of($scale) != 'number' {
-    @error "The argument $scale: `#{ $scale }` is not a number.";
+    @error "The argument $scale: `#{$scale}` is not a number.";
   }
 
-  #{ if($namespace != '', '--' + $namespace + '-', '') }font-size: rem(modular-scale($scale));
+  #{if($namespace != '', '--' + $namespace + '-', '')}font-size: rem(modular-scale($scale));
 }

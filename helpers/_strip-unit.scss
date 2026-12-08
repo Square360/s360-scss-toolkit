@@ -18,7 +18,7 @@
 
 @function strip-unit($number) {
   @if meta.type-of($number) != 'number' {
-    @error 'The argument $number: `#{ $number }` is not a number.';
+    @error 'The argument $number: `#{$number}` is not a number.';
   }
 
   @if math.is-unitless($number) {

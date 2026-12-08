@@ -26,17 +26,17 @@
   $position: 'after',
   $margin: 0.25em
 ) {
-  &::#{ $position } {
+  &::#{$position} {
     @extend %_fa-icon;
-    @extend %_fa-icon-style-#{ $style };
+    @extend %_fa-icon-style-#{$style};
 
-    content: string.unquote("\"#{ $unicode }\"");
+    content: string.unquote("\"#{$unicode}\"");
 
     @if $position == 'before' {
-      margin-right: #{ $margin };
+      margin-right: #{$margin};
     }
     @else if $position == 'after' {
-      margin-left: #{ $margin };
+      margin-left: #{$margin};
     }
 
     @content;

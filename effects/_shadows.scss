@@ -80,7 +80,7 @@
   $shadows: ();
 
   @each $shadow in _shadow($level, $color) {
-    $shadows: list.append($shadows, string.unquote('drop-shadow(#{ $shadow })'));
+    $shadows: list.append($shadows, string.unquote('drop-shadow(#{$shadow})'));
   }
 
   @return $shadows;
