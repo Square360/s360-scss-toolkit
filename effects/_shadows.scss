@@ -3,15 +3,11 @@
 @use "sass:string";
 @use "sass:color";
 
-/// Helper function which defines a map of shadow styles that create the
-/// illusion of depth at each level.
+/// Helper function which returns the list of shadow styles that create the
+/// illusion of depth at the given level.
 ///
 /// @author Brian Milea
 /// @author Steven Keiser
-///
-/// @access private
-///
-/// Not forwarded from the effects index; used by the shadow mixins.
 ///
 /// @param {number} $level
 ///   How intense the shadow should be.
@@ -20,6 +16,8 @@
 ///
 /// @return {list}
 ///   The shadow definition for the chosen $level.
+///
+/// @access private
 
 @function shadow($level, $color) {
   $shadow-levels: (

@@ -3,6 +3,8 @@
 ///
 /// @link https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
 /// @link https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+///
+/// @access public
 
 @mixin visually-hidden {
   border: 0;
@@ -14,14 +16,4 @@
   position: absolute;
   width: 1px;
   white-space: nowrap;
-}
-
-/// Uses the visually-hidden mixin.
-///
-/// @require {mixin} visually-hidden
-///
-/// @access public
-
-%visually-hidden {
-  @include visually-hidden;
 }

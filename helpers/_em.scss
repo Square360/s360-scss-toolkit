@@ -9,20 +9,20 @@ $em-font-size-base: 16 !default;
 ///
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $number
 ///   The number to convert to "em".
 /// @param {number} $font-size-base [$em-font-size-base]
 ///   The base font size to use when converting the $number.
 ///
+/// @require {function} to-number
+///
 /// @example
 ///   em(12);
 ///
-/// @require {function} to-number
-///
 /// @return {number}
 ///   The given $number converted to "em" units.
+///
+/// @access public
 
 @function em(
   $number,

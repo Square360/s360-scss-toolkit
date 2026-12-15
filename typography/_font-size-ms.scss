@@ -8,20 +8,20 @@
 ///
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $scale
 ///   The point in the modular-scale sequence.
-///   Postive numbers, larger font size.
+///   Positive numbers, larger font size.
 ///   Negative numbers, smaller font size.
-/// @param {number} $namespace ['']
-///   The name who's font size you want to create the variable for.
+/// @param {string} $namespace ['']
+///   The name whose font size you want to create the variable for.
 ///
 /// @require {function} modular-scale
 /// @require {function} rem
 ///
 /// @return {string}
 ///   A css3 variable with a default font-size.
+///
+/// @access public
 
 @function font-size-ms($scale, $namespace: '') {
   @if meta.type-of($scale) != 'number' {
@@ -43,14 +43,15 @@
 ///
 /// @param {number} $scale
 ///   The point in the modular-scale sequence.
-///   Postive numbers, larger font size.
+///   Positive numbers, larger font size.
 ///   Negative numbers, smaller font size.
-///
-/// @param {number} $namespace ['']
-///   The name who's font size you want to overwrite.
+/// @param {string} $namespace ['']
+///   The name whose font size you want to overwrite.
 ///
 /// @require {function} modular-scale
 /// @require {function} rem
+///
+/// @access public
 
 @mixin font-size-ms($scale, $namespace: '') {
   @if meta.type-of($scale) != 'number' {

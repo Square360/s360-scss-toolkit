@@ -9,7 +9,9 @@ $linear-scale-cq-font-size-base: 16 !default;
 /// Returns responsive font sizing using clamp() and linear scaling based on container query width 'cqw'
 /// and font min and max sizes.
 ///
-/// Based on earler linear-scale work in this toolkit.
+/// Based on earlier linear-scale work in this toolkit. The rem conversion uses
+/// $linear-scale-cq-font-size-base, which follows $scale-font-size-base when
+/// loaded through the scale index.
 ///
 /// @author George Heimel
 /// @author Steven Keiser
@@ -18,12 +20,13 @@ $linear-scale-cq-font-size-base: 16 !default;
 ///   Minimum size in px.
 /// @param {number} $max-size
 ///   Maximum size in px.
-/// @param {number} $min-container [300]
+/// @param {number} $min-container [360]
 ///   Minimum container size in px.
 /// @param {number} $max-container [1240]
 ///   Maximum container size in px.
 ///
 /// @require {function} strip-unit
+/// @require {function} rem
 ///
 /// @example
 ///   .selector {
@@ -31,7 +34,9 @@ $linear-scale-cq-font-size-base: 16 !default;
 ///   }
 ///
 /// @return {string}
-///   return will always be in REMs and cwq units
+///   A clamp() value using rem and cqw units.
+///
+/// @access public
 
 @function linear-scale-cq($min-size, $max-size, $min-container: 360, $max-container: 1240) {
   @if meta.type-of($min-size) != 'number' {

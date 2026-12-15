@@ -22,13 +22,3 @@
   position: $position;
   white-space: inherit;
 }
-
-/// Uses the remove-visually-hidden mixin.
-///
-/// @require {mixin} remove-visually-hidden
-///
-/// @access public
-
-%remove-visually-hidden {
-  @include remove-visually-hidden;
-}

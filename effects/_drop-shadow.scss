@@ -6,14 +6,14 @@
 ///
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $level [1]
 ///   How intense the shadow should be.
 /// @param {color} $color [#000000]
 ///   The color of the shadow.
 ///
 /// @require {function} shadow
+///
+/// @access public
 
 @function drop-shadow(
   $level: 1,

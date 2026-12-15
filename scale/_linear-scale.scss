@@ -11,12 +11,10 @@ $linear-scale-font-size-base: 16 !default;
 /// @author George Heimel
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $min-size
-///   Minimum size.
+///   Minimum size, with or without a unit.
 /// @param {number} $max-size
-///   Maximum size.
+///   Maximum size, with or without a unit.
 /// @param {number} $min-window [360]
 ///   Minimum window size.
 /// @param {number} $max-window [1440]
@@ -25,15 +23,20 @@ $linear-scale-font-size-base: 16 !default;
 ///   The css unit to use for the values inside the clamp function. REM or EM.
 ///
 /// @require {function} strip-unit
+/// @require {function} rem
+/// @require {function} em
 ///
 /// @example
 ///   .selector {
 ///     font-size: linear-scale(3.5rem, 7.75rem);
 ///   }
-//
+///
 /// @link https://css-tricks.com/linearly-scale-font-size-with-css-clamp-based-on-the-viewport/
 ///
 /// @return {string}
+///   A clamp() value using the $unit and vw units.
+///
+/// @access public
 
 @function linear-scale($min-size, $max-size, $min-window: 360, $max-window: 1440, $unit: 'rem') {
   @if meta.type-of($min-size) != 'number' {
