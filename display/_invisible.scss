@@ -5,13 +5,3 @@
 @mixin invisible {
   visibility: hidden;
 }
-
-/// Uses the invisible mixin.
-///
-/// @require {mixin} invisible
-///
-/// @access public
-
-%invisible {
-  visibility: hidden;
-}

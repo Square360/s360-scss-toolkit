@@ -1,6 +1,10 @@
 $scale-font-size-base: 16 !default;
 $scale-modular-scale-ratio: 1 !default;
 
+@forward "./linear-scale-cq" with (
+  $linear-scale-cq-font-size-base: $scale-font-size-base,
+);
+
 @forward "./linear-scale" with (
   $linear-scale-font-size-base: $scale-font-size-base,
 );
@@ -9,5 +13,3 @@ $scale-modular-scale-ratio: 1 !default;
   $modular-scale-font-size-base: $scale-font-size-base,
   $modular-scale-ratio: $scale-modular-scale-ratio
 );
-
-@forward "./linear-scale-cq";

@@ -5,8 +5,6 @@
 ///
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $number
 ///   The number to remove the unit from.
 ///
@@ -15,10 +13,12 @@
 ///
 /// @return {number}
 ///   The given $number with it's unit removed.
+///
+/// @access public
 
 @function strip-unit($number) {
   @if meta.type-of($number) != 'number' {
-    @error 'The argument $number: `#{ $number }` is not a number.';
+    @error 'The argument $number: `#{$number}` is not a number.';
   }
 
   @if math.is-unitless($number) {

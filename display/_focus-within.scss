@@ -1,9 +1,7 @@
 @use "./remove-visually-hidden" as *;
 
-/// Extends the %remove-visually-hidden class to allow the element to be
-/// focusable when focus is in the element or a child element.
-///
-/// @require {placeholder} %remove-visually-hidden
+/// Makes a visually hidden element visible when focus is in the element or a
+/// child element.
 ///
 /// @require {mixin} remove-visually-hidden
 ///
@@ -13,21 +11,11 @@
   &:focus,
   &:active,
   &.focus-within {
-    @extend %remove-visually-hidden;
+    @include remove-visually-hidden;
   }
 
   // Required by polyfill for IE.
   &:focus-within {
     @include remove-visually-hidden;
   }
-}
-
-/// Uses the focus-within mixin.
-///
-/// @require {mixin} focus-within
-///
-/// @access public
-
-%focus-within {
-  @include focus-within;
 }
