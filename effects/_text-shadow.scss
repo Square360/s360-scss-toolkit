@@ -1,0 +1,22 @@
+@use "sass:list";
+@use "./shadows" as *;
+
+/// Applies a text-shadow with the given parameters.
+///
+/// @author Steven Keiser
+///
+/// @param {number} $level [1]
+///   How intense the shadow should be.
+/// @param {color} $color [#000000]
+///   The color of the shadow.
+///
+/// @require {function} shadow
+///
+/// @access public
+
+@mixin text-shadow(
+  $level: 1,
+  $color: #000000
+) {
+  text-shadow: list.join(shadow($level, $color), (), 'comma');
+}

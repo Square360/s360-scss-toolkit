@@ -3,14 +3,20 @@
 $modular-scale-font-size-base: 16 !default;
 $modular-scale-ratio: 1 !default;
 
+/// Returns the font size at the given point in the modular scale, using
+/// $modular-scale-font-size-base and $modular-scale-ratio.
 ///
 /// @author Steven Keiser
 ///
-/// @access public
-///
 /// @param {number} $scale [0]
+///   The point in the modular-scale sequence.
+///   Positive numbers, larger font size.
+///   Negative numbers, smaller font size.
 ///
 /// @return {number}
+///   The unitless font size at the given $scale.
+///
+/// @access public
 
 @function modular-scale($scale: 0) {
   @return $modular-scale-font-size-base * math.pow($modular-scale-ratio, $scale);
